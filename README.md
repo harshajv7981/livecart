@@ -552,6 +552,22 @@ python -m livecart.bench.harness.refpipe REC_DIR --labels LABELS_DIR --out /tmp/
   `match_asked` and `match_named`. The run manifest gains `catalog_sha256`.
 - Without `--catalog` the log is what it was. Detectors that name products themselves are never overruled.
 
+### Naming products without a catalog: `--gemini`
+
+`--gemini ANSWERS.jsonl` takes the place of `--catalog` and asks Google's Gemini (`match/gemini.py`)
+which product a qualified crop shows, so no photos of it are needed first.
+
+```
+export GEMINI_API_KEY=...   # from a paid project
+python -m livecart.bench.harness.refpipe REC_DIR --labels LABELS_DIR --out /tmp/run --config /tmp/yoloe.json --gemini /tmp/answers.jsonl
+```
+
+- Crops are sent to Google, and each new one costs money. A run stops after 300 new crops (`MAX_NEW`).
+- Every answer is kept in `ANSWERS.jsonl` with its brand and model. The same crop is never asked about twice, and
+  running again with that file gives the same log.
+- Only answers Gemini calls at least 90% sure are used (`MIN_SURE`). How far to trust that number isn't measured yet.
+- Google Search stays off: its terms forbid collecting links by program. Shop links have to come from the shops.
+
 ### Qualification gates
 
 With `"qualify": {"source": "pixels"}` (`refpipe/qualify.py`) a crop qualifies when its
