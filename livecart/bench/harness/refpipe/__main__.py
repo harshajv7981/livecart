@@ -17,8 +17,11 @@ def main(argv=None) -> None:
     ap.add_argument("--labels", type=Path, required=True, help="folder with products.jsonl and goals.jsonl")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--config", type=Path, help="JSON overrides of the default settings")
-    ap.add_argument("--catalog", type=Path,
-                    help="measured photo folder (match/measure.py) that names the products the detector can't")
+    namer = ap.add_mutually_exclusive_group()
+    namer.add_argument("--catalog", type=Path,
+                       help="measured photo folder (match/measure.py) that names the products the detector can't")
+    namer.add_argument("--gemini", type=Path, metavar="ANSWERS",
+                       help="ask Gemini to name them (paid, sends crops to Google) and keep its answers in this file")
     ap.add_argument("--faults", type=Path, help="fault schedule to apply when reading from disk")
     ap.add_argument("--fault-stream", help="the schedule's stream id (default: the recording id)")
     ap.add_argument("--code-version", help="override the git commit recorded in the run manifest")
@@ -37,6 +40,10 @@ def main(argv=None) -> None:
         from ...match.crops import CropMatcher  # needs livecart/requirements-match.txt
 
         matcher = CropMatcher(args.catalog)
+    elif args.gemini:
+        from ...match.gemini import GeminiMatcher  # needs GEMINI_API_KEY and livecart/requirements-match.txt
+
+        matcher = GeminiMatcher(args.gemini)
     result = run(inputs, args.out, load_config(args.config), args.code_version, workers=args.workers,
                  inject_wallclock=args.inject_wallclock, ready_file=args.ready_file, matcher=matcher)
     print(json.dumps(result, indent=2))
