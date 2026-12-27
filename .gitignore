@@ -1,0 +1,19 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store
+gate-out/
+.env
+
+# Footage, chat logs, consents and licences never go in this repo. Keep the corpus
+# outside it; these lines catch it if it lands inside by mistake.
+livecart/data/
+livecart/models/
+livecart/corpus/
+livecart/chat/
+livecart/rights/
+livecart/**/seg_*.ts
+livecart/**/*.mp4
+livecart/**/chat.jsonl
+livecart/**/feed.jsonl

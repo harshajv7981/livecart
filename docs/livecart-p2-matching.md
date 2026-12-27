@@ -19,7 +19,7 @@ the catalog ([823 questions](#streaming-gear-alone-823-questions)), but the gate
 | `verify.py` | Asks a vision model if a photo and its best match are the same product (Qwen 3.5 9B in Ollama, local) |
 | `matcher.py` | Finds the closest products, scores the chance of being right, names one or says nothing |
 | `measure.py` | The measurement below, written to `report.json` |
-| `crops.py` | Puts the matcher in the replay pipeline: names the crops of a detector that only knows the class ([`--catalog`](../livecart/README.md#naming-products---catalog)) |
+| `crops.py` | Puts the matcher in the replay pipeline: names the crops of a detector that only knows the class ([`--catalog`](../README.md#naming-products---catalog)) |
 
 ```
 python -m pip install -r livecart/requirements-match.txt

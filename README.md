@@ -1,7 +1,7 @@
 # livecart
 
 Live video to product and goal moments to affiliate pages. The design is in
-[`docs/live-commerce-agent-blueprint.md`](../docs/live-commerce-agent-blueprint.md).
+[`docs/live-commerce-agent-blueprint.md`](docs/live-commerce-agent-blueprint.md).
 
 This folder starts with **P0, the replay bench**: recorded streams, ground-truth labels,
 a re-streamer that plays recordings back as live HLS, and a harness that proves the same
@@ -40,12 +40,12 @@ All six P0 milestones are in. What's left for the gate is the real corpus: recor
 about 300 hours under the rights ledger and labeling it with the tools below.
 
 P1 (ingest and stage 1) has started on the parts that need neither a GPU nor real
-footage; [`docs/livecart-p1-plan.md`](../docs/livecart-p1-plan.md) lists every P1 piece,
+footage; [`docs/livecart-p1-plan.md`](docs/livecart-p1-plan.md) lists every P1 piece,
 what can be built now and what waits. In so far: the dedup hold, the config sweep, the
 score-bug reader and the IoU tracker (all below).
 
 P2 (naming the exact product) has a first matcher, measured on real photos and connected to
-the pipeline with [`--catalog`](#naming-products---catalog). It doesn't pass its gate yet: [`docs/livecart-p2-matching.md`](../docs/livecart-p2-matching.md) has the numbers and why.
+the pipeline with [`--catalog`](#naming-products---catalog). It doesn't pass its gate yet: [`docs/livecart-p2-matching.md`](docs/livecart-p2-matching.md) has the numbers and why.
 
 ## Rules every file follows
 
@@ -540,14 +540,14 @@ python -m livecart.bench.harness.refpipe REC_DIR --labels LABELS_DIR --out /tmp/
 ```
 
 - `PHOTOS_DIR` is a folder that `match/measure.py` can measure
-  ([how to make one](../docs/livecart-p2-matching.md#whats-built)): its photos are the catalog,
+  ([how to make one](docs/livecart-p2-matching.md#whats-built)): its photos are the catalog,
   and its questions teach the odds. For products that aren't in `match/names.json`, add your own
   `names.json` (product -> `[brand, model]`).
 - The folder decides which signals are used: printed text if it has `text.json` (a Mac with
   `swiftc`), the vision model if it has `same.json` (Ollama running, several seconds a crop).
   On the 62-product set it named 37 of 107 photos with the vision model and 26 without, none wrong.
 - The odds assume that 1 in 10 products on screen isn't in the catalog (`MISSING` in `match/crops.py`,
-  [why](../docs/livecart-p2-matching.md#in-the-pipeline)).
+  [why](docs/livecart-p2-matching.md#in-the-pipeline)).
 - Detections get the name in `sku_id`, resolved events say `match_gate`, and `summary.json` counts
   `match_asked` and `match_named`. The run manifest gains `catalog_sha256`.
 - Without `--catalog` the log is what it was. Detectors that name products themselves are never overruled.
